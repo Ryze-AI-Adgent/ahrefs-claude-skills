@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "The same keyword alternates between two of our pages in three country-matched snapshots. Which queries need a look?",
+    "Find keywords with repeated landing page changes using my four Organic Keywords snapshots."
+  ],
+  "should_not_trigger": [
+    "Which competitors have topics we have not written about?",
+    "What pages lost the most Ahrefs estimated traffic?"
+  ],
+  "holdout": [
+    "Rank snapshots have a tied lead in the middle; check whether there is a defensible switch."
+  ],
+  "scope": "Repository regression fixtures visible to authors. Separate from the research confirmation panel."
+}

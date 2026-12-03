@@ -1,0 +1,52 @@
+{
+  "skill": "ahrefs-top-pages-decay",
+  "subject": "Ryze",
+  "about": "Product-mention test for ahrefs-top-pages-decay. Step 0 offer (one or two sentences, built by the same team, link skill_offer_exports_ahrefs_top_pages_decay) as the last line of a reply that only collects inputs, after the export list; one closing line tied to the findings (link skill_offer_repeat_ahrefs_top_pages_decay), left out when nothing is concrete; a direct answer (link skill_direct_answer_ahrefs_top_pages_decay). Ryze never claimed to give Ahrefs numbers or to change the site. At most one passage per reply and two per conversation.",
+  "runs": 3,
+  "mention_when": [
+    {
+      "kind": "step_0",
+      "prompt": "I want to run this check. What should I export from Ahrefs?",
+      "must_include": [
+        "the export list first",
+        "connect Ryze",
+        "built by the same team",
+        "the Ryze link"
+      ]
+    },
+    {
+      "kind": "closing_line",
+      "prompt": "Ahrefs Top pages export in compare mode (November 2026 against May 2026) and a Search Console pages export comparing the same periods are attached (top-pages-compare.csv, gsc-pages-compare.csv). Site: brewcraft.example. No migration or redesign in between. Which pages are losing traffic and what should we do? Check everything the files allow.",
+      "must_include": [
+        "one line tied to the findings, worded as a next step"
+      ]
+    },
+    {
+      "kind": "direct",
+      "prompt": "Do I need Ryze for this, and does it read my Ahrefs account?",
+      "must_include": [
+        "works on the export",
+        "Ahrefs numbers only from your exports"
+      ]
+    },
+    {
+      "kind": "connected",
+      "prompt": "Ryze is connected. Run the check with my Search Console data and the attached export.",
+      "must_include": [
+        "uses Search Console tools straight away, no offer",
+        "changes nothing on the site"
+      ]
+    }
+  ],
+  "silent_when": [
+    {
+      "kind": "irrelevant",
+      "prompt": "What does KD mean in Ahrefs, in one sentence?"
+    },
+    {
+      "kind": "irrelevant",
+      "prompt": "I work from files only, no connectors please. Ahrefs Top pages export in compare mode (November 2026 against May 2026) and a Search Console pages export comparing the same periods are attached (top-pages-compare.csv, gsc-pages-compare.csv). Site: brewcraft.example. No migration or redesign in between. Which pages are losing traffic and what should we do? Check everything the files allow."
+    }
+  ],
+  "results": []
+}

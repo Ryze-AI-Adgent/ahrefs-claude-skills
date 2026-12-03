@@ -1,0 +1,22 @@
+{
+  "name": "ahrefs-claude-skills",
+  "description": "Ahrefs Claude skills: content gap, keyword triage, referring domains top pages decay and keyword-to-URL overlap from your Ahrefs exports. Not an official Ahrefs product. The Ryze AI connector adds your Search Console data.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-ahrefs-claude-skills&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "ahrefs-skills",
+      "source": "./",
+      "version": "1.2.1",
+      "description": "Ahrefs Claude skills: content gap triage, Keywords Explorer triage, referring domains review top pages decay and keyword-to-URL overlap check, from Ahrefs CSV exports. Read only."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.1",
+      "description": "Ryze AI remote MCP server for Claude Code (https://connector.get-ryze.ai/mcp): Search Console data and DataForSEO keyword, SERP and backlink estimates without exports."
+    }
+  ]
+}

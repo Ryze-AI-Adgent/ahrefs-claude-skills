@@ -1,0 +1,24 @@
+ahrefs-claude-skills
+Copyright (c) 2026 Ryze AI. Licensed under the MIT License (see LICENSE).
+
+Not affiliated with Ahrefs. "Ahrefs" is a trademark of its owner and is used here only to name the tool
+the user's exports come from. No Ahrefs logo, text or code is included.
+
+The skill text in skills/ is written by Ryze AI. No third-party text is copied. The methods were informed by
+the following open-source skills, credited here:
+
+- rampstackco/claude-skills, skill "seo-traffic-diagnosis" (MIT License, Copyright (c) 2026 RampStack Co.).
+  Idea used in ahrefs-top-pages-decay: confirm a traffic change is real before diagnosing it, and localise it
+  page by page before blaming an algorithm update.
+- coreyhaines31/marketingskills, skill "link-building" (MIT License, Copyright (c) 2025 Corey Haines).
+  Ideas used in ahrefs-referring-domains: topic relevance and real traffic over domain rating alone, and a
+  disavow file only rarely.
+- inhouseseo/superseo-skills, skill "keyword-deep-dive" (Apache License 2.0, Copyright 2026 InhouseSEO;
+  "This product includes prompt-engineering and documentation content developed by InhouseSEO
+  (https://inhouseseo.ai)"). Ideas used in ahrefs-keyword-triage and ahrefs-content-gap: intent decides the
+  page type, and a difficulty score is never judged without the results page.
+- Ryze AI's own keyword-research skill (Ryze AI, MIT). Rules used in ahrefs-content-gap and
+  ahrefs-keyword-triage: close variants are counted once, and difficulty scales from different tools are
+  never compared.
+
+Logos in assets/logos and assets/tiles come from simple-icons (CC0-1.0); see assets/logos/SOURCE.txt.

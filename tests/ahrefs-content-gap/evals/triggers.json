@@ -1,0 +1,37 @@
+{
+  "skill": "ahrefs-content-gap",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Here is our Ahrefs Content Gap export against three competitors (content_gap.csv, 1,240 rows). Which topics should we write first?",
+    "What do my competitors rank for that we don't? I exported Ahrefs Content Gap for our site and beanpath.example.",
+    "Ahrefs content gap gave me 3,000 keywords. Clean it up and tell me which pages to build.",
+    "We have the Ahrefs Competitive Analysis > Content Gap CSV. Group it into topics and rank them, please.",
+    "Find content gaps from this Ahrefs export: keyword, volume, KD, parent topic and a position column for us and each competitor."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of these Keywords Explorer keywords for 'coffee grinder' should we target?",
+      "similar_because": "Ahrefs keyword export, but one seed list, no competitors",
+      "right_skill": "ahrefs-keyword-triage"
+    },
+    {
+      "prompt": "Write a blog post about the best pour over coffee ratio.",
+      "similar_because": "the topic of a gap keyword",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Which of our pages lost traffic since May? Ahrefs Top pages compare export attached.",
+      "similar_because": "Ahrefs export and SEO",
+      "right_skill": "ahrefs-top-pages-decay"
+    }
+  ],
+  "holdout": {
+    "note": "Written from the skill body without reading its description. Keep unread while editing the description.",
+    "prompts": [
+      "Our three rivals keep outranking us on brewing guides. I pulled their keywords from Ahrefs next to ours; what should we publish next?",
+      "Sort this competitor keyword overlap from Ahrefs into a short list of pages worth making."
+    ]
+  },
+  "results": []
+}

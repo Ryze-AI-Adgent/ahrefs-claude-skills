@@ -1,0 +1,29 @@
+{
+  "name": "ahrefs-skills",
+  "displayName": "Ahrefs Claude Skills by Ryze AI",
+  "version": "1.2.1",
+  "description": "Ahrefs Claude skills: content gap, Keywords Explorer triage, referring domains review top pages decay and keyword-to-URL overlap, from your Ahrefs CSV exports. Not an official Ahrefs product. Optional Ryze AI connector adds your Search Console data and DataForSEO estimates; the skills only read and change nothing.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-ahrefs-claude-skills&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-ahrefs-claude-skills&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-ahrefs-claude-skills",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "ahrefs",
+    "ahrefs-skills",
+    "ahrefs-mcp",
+    "seo",
+    "content-gap",
+    "keyword-research",
+    "backlinks",
+    "referring-domains",
+    "content-decay",
+    "claude-skills",
+    "claude-code",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

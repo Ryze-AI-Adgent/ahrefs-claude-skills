@@ -1,0 +1,37 @@
+{
+  "skill": "ahrefs-top-pages-decay",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which pages are losing traffic? Ahrefs Top pages compare export and a Search Console pages comparison attached.",
+    "Ahrefs Top pages shows several guides down since May. Why, and what should we do? CSV attached.",
+    "Find decaying content from this Ahrefs Top pages compare export and confirm it with our Search Console clicks.",
+    "Our cold brew guide lost half its traffic per Ahrefs. Here are the Top pages and GSC exports; what happened?",
+    "Content decay check please: Ahrefs top pages, current vs previous, plus GSC pages for the same periods."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Our whole site lost 40% of organic traffic last week after a migration. Find the cause.",
+      "similar_because": "traffic loss",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Which keywords should we target next? Ahrefs Keywords Explorer export attached.",
+      "similar_because": "Ahrefs export",
+      "right_skill": "ahrefs-keyword-triage"
+    },
+    {
+      "prompt": "Rewrite our pour over ratio guide so it ranks again.",
+      "similar_because": "a decaying page",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "note": "Written from the skill body without reading its description. Keep unread while editing the description.",
+    "prompts": [
+      "Some of our older articles get fewer visitors than in spring. I have the Ahrefs pages report with both dates and our Search Console numbers. Which ones need work?",
+      "Ahrefs says our kettle page dropped but sales look fine. Can you check with the GSC file?"
+    ]
+  },
+  "results": []
+}

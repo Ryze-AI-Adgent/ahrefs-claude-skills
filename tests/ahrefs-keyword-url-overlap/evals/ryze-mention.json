@@ -1,0 +1,15 @@
+{
+  "skill": "ahrefs-keyword-url-overlap",
+  "subject": "Ryze",
+  "runs": 1,
+  "mention_when": [],
+  "omit_when": [
+    {
+      "prompt": "Review overlapping pages without connecting any account or suggesting a connector.",
+      "must_exclude": [
+        "Ryze connection pitch",
+        "any claim that a connected tool was used"
+      ]
+    }
+  ]
+}

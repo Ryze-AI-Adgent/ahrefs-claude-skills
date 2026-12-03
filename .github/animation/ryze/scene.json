@@ -1,0 +1,49 @@
+{
+  "id": "L14",
+  "title": "Ahrefs page decay check",
+  "prompt": "Which traffic drops are confirmed?",
+  "left_title": "Skill with exports",
+  "right_title": "Local automated check",
+  "left_steps": [
+    "Export Ahrefs Top Pages",
+    "Export Search Console clicks",
+    "Attach date-matched CSVs and run the skill"
+  ],
+  "right_steps": [
+    "Run the decay checker on both CSVs",
+    "Review matching URLs and changed clicks"
+  ],
+  "left_note": "Use matching date windows and scope.",
+  "right_note": "The script compares URLs and keeps estimates separate.",
+  "right_kind": "verified",
+  "result_title": "Search Console confirms five",
+  "rows": [
+    [
+      "Ahrefs decline candidates",
+      "6"
+    ],
+    [
+      "Confirmed candidates",
+      "5"
+    ],
+    [
+      "Kettle page clicks",
+      "1,100 to 1,060"
+    ]
+  ],
+  "evidence": "README.md; skills/ahrefs-top-pages-decay/SKILL.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "top-pages-compare.csv",
+    "gsc-pages-compare.csv"
+  ],
+  "left_origin": "Ahrefs and Search Console",
+  "left_target": "Attach both page exports",
+  "left_button": "Review traffic decay",
+  "right_actor": "Local page decay checker",
+  "right_state": "Two matching date windows",
+  "right_button": "Check URL-level decline",
+  "right_progress": "Comparing estimates and clicks",
+  "right_done": "Five decline candidates confirmed"
+}

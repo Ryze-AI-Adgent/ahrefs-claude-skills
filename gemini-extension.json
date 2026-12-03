@@ -1,0 +1,5 @@
+{
+  "name": "ahrefs-claude-skills",
+  "version": "1.2.1",
+  "description": "Ahrefs agent skills: content gap, keyword triage, referring domains and top pages decay from your Ahrefs exports. Not an official Ahrefs product. Read only."
+}

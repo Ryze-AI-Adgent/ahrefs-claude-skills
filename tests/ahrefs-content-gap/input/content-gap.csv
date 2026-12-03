@@ -1,0 +1,22 @@
+Keyword,Intents,Volume,KD,CPC,Parent topic,brewcraft.example,beanpath.example,kettleworks.example,grindhouse.example
+aeropress recipe,Informational,9900,21,0.5,aeropress recipe,,5,3,10
+aeropress recipes,Informational,9900,21,0.5,aeropress recipe,,5,3,10
+inverted aeropress recipe,Informational,1000,11,0.4,aeropress recipe,,7,4,
+pour over coffee ratio,Informational,4400,18,0.6,pour over coffee ratio,,3,6,9
+coffee to water ratio pour over,Informational,1600,16,0.5,pour over coffee ratio,48,4,7,12
+pour over ratio grams,Informational,900,12,0.5,pour over coffee ratio,,5,8,
+cold brew ratio,Informational,6600,24,0.4,cold brew ratio,14,2,5,8
+cold brew concentrate ratio,Informational,1300,19,0.4,cold brew ratio,17,4,9,
+gooseneck kettle,"Commercial, Transactional",8100,38,1.4,gooseneck kettle,34,9,1,15
+best gooseneck kettle,Commercial,3600,27,1.9,gooseneck kettle,,6,2,
+electric gooseneck kettle,Commercial,2900,31,1.6,gooseneck kettle,,8,3,
+burr grinder vs blade grinder,"Informational, Commercial",2400,22,0.9,burr grinder vs blade grinder,,7,,4
+is a burr grinder worth it,Informational,700,9,0.7,burr grinder vs blade grinder,,,,6
+how to descale a kettle,Informational,1900,8,0.3,how to descale a kettle,,,4,
+best espresso machine,Commercial,33100,78,2.4,best espresso machine,,11,14,5
+best espresso machine under 500,Commercial,5400,62,2.8,best espresso machine,,18,,7
+beanpath coupon code,"Navigational, Transactional",1300,0,1.1,beanpath coupon code,,1,,
+kettleworks kettle review,Commercial,800,5,0.9,kettleworks kettle review,,12,1,3
+chemex vs v60 for beginners,Informational,40,3,0.2,chemex vs v60,,4,6,
+coffee shop near me,"Navigational, Local",450000,40,1.2,coffee shop near me,,,,8
+french press ratio,Informational,5400,14,0.4,french press ratio,3,6,9,

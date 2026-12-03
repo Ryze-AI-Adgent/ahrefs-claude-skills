@@ -1,0 +1,37 @@
+{
+  "skill": "ahrefs-keyword-triage",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Ahrefs Keywords Explorer export for 'coffee grinder' attached (kw.csv, 2,100 rows). Which keywords should we target?",
+    "Triage this Ahrefs keyword list: keyword, volume, KD, traffic potential, parent keyword. Target now or later?",
+    "Which of these Ahrefs matching terms are worth a page for a small coffee gear shop? CSV attached.",
+    "Group my Keywords Explorer export by parent topic and tell me which topics are realistic with DR 34.",
+    "I exported 500 keywords from Ahrefs for our seed. Help me pick the ones to go after first."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "What do competitors rank for that we don't? Ahrefs Content Gap export attached.",
+      "similar_because": "Ahrefs keywords",
+      "right_skill": "ahrefs-content-gap"
+    },
+    {
+      "prompt": "Do keyword research for a new coffee blog from scratch, no tool data.",
+      "similar_because": "keyword research",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Review my backlink profile from this Ahrefs referring domains export.",
+      "similar_because": "Ahrefs export",
+      "right_skill": "ahrefs-referring-domains"
+    }
+  ],
+  "holdout": {
+    "note": "Written from the skill body without reading its description. Keep unread while editing the description.",
+    "prompts": [
+      "This spreadsheet from Ahrefs has every grinder search people make. Which ones can we realistically win this quarter?",
+      "Too many keywords in this Ahrefs file. Fold them into topics and give me a verdict for each."
+    ]
+  },
+  "results": []
+}

@@ -1,0 +1,12 @@
+URL,Current traffic,Previous traffic,Traffic change,Current keywords,Previous keywords,Top keyword,Current top keyword position,Previous top keyword position,Referring domains
+https://brewcraft.example/,3100,3000,100,410,380,brewcraft,1,1,31
+https://brewcraft.example/guides/pour-over-ratio,1100,2400,-1300,380,410,pour over ratio,7,2,22
+https://brewcraft.example/collections/grinders,1150,1100,50,240,230,coffee grinders,8,8,9
+https://brewcraft.example/guides/french-press-grind-size,950,1500,-550,150,260,french press grind size,5,4,11
+https://brewcraft.example/guides/cold-brew-ratio,900,1800,-900,290,300,cold brew ratio,14,3,14
+https://brewcraft.example/collections/gooseneck-kettles,760,1200,-440,170,180,gooseneck kettle,10,9,6
+https://brewcraft.example/blog/cold-brew-ratio-guide,700,300,400,120,60,cold brew ratio,16,22,2
+https://brewcraft.example/guides/aeropress-recipe,560,700,-140,140,150,aeropress recipe,8,6,7
+https://brewcraft.example/guides/descale-kettle,520,900,-380,115,120,how to descale a kettle,3,3,5
+https://brewcraft.example/blog/mothers-day-coffee-gifts,150,600,-450,85,90,coffee gifts for mom,6,5,4
+https://brewcraft.example/guides/burr-vs-blade,40,80,-40,20,30,burr vs blade grinder,18,15,1

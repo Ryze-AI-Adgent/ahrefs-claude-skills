@@ -1,0 +1,37 @@
+{
+  "skill": "ahrefs-referring-domains",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Review my backlink profile. Ahrefs referring domains export attached (refdomains.csv, all time, lost included).",
+    "Are these links bad? I exported referring domains from Ahrefs Site Explorer and some look like directories.",
+    "We got a burst of new referring domains in September according to Ahrefs. Is that a problem? Export attached.",
+    "Which lost backlinks should we try to get back? Ahrefs referring domains CSV with lost domains attached.",
+    "Sort our Ahrefs referring domains into strong, solid and weak and tell me what needs a look."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Find link building prospects in our niche and draft outreach emails.",
+      "similar_because": "backlinks",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Which keywords do competitors rank for that we don't? Ahrefs Content Gap CSV attached.",
+      "similar_because": "Ahrefs export",
+      "right_skill": "ahrefs-content-gap"
+    },
+    {
+      "prompt": "Write a disavow file for these 20 domains we bought links from last year.",
+      "similar_because": "disavow, links",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "note": "Written from the skill body without reading its description. Keep unread while editing the description.",
+    "prompts": [
+      "Someone told me our site has toxic links. Here is what Ahrefs shows for sites linking to us; what is actually worth worrying about?",
+      "Ahrefs says a few sites stopped linking to us. Which ones matter and what do I do?"
+    ]
+  },
+  "results": []
+}

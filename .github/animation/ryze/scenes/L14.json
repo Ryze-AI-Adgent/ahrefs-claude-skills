@@ -1,0 +1,72 @@
+{
+  "id": "L14",
+  "title": "Ahrefs page decay check",
+  "prompt": "Which traffic drops are confirmed?",
+  "left_title": "Skill with exports",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Retrieve top-pages-compare.csv",
+    "Retrieve gsc-pages-compare.csv",
+    "Retrieve referring-domains.csv"
+  ],
+  "right_steps": [
+    "Connect the relevant platform in Ryze",
+    "Attach Ahrefs Top Pages for the same dates",
+    "Ask Claude using the installed skill"
+  ],
+  "left_note": "Use matching date windows and scope.",
+  "right_note": "Illustrative connection flow. Sample data. Some inputs are still supplied separately.",
+  "right_kind": "documented",
+  "result_title": "Search Console confirms five",
+  "rows": [
+    [
+      "Ahrefs decline candidates",
+      "6"
+    ],
+    [
+      "Confirmed candidates",
+      "5"
+    ],
+    [
+      "Kettle page clicks",
+      "1,100 to 1,060"
+    ]
+  ],
+  "evidence": "README.md; skills/ahrefs-top-pages-decay/SKILL.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "top-pages-compare.csv",
+    "gsc-pages-compare.csv",
+    "referring-domains.csv"
+  ],
+  "left_origin": "Ahrefs and Search Console",
+  "left_target": "Attach both page exports",
+  "left_button": "Review traffic decay",
+  "right_actor": "Ryze AI · Search Console",
+  "right_state": "Authorized source in sample",
+  "right_button": "Check URL-level decline",
+  "right_progress": "Reading the sample reports…",
+  "right_done": "Connected example; sample data",
+  "right_platform": "Search Console",
+  "right_connect_button": "Connect Search Console",
+  "right_manual_input": "Attach Ahrefs Top Pages for the same dates",
+  "right_prompt": "Confirm these Ahrefs declines with Search Console.",
+  "right_result_title": "Compare Ahrefs with actual clicks",
+  "right_result_rows": [
+    [
+      "Search Console clicks",
+      "Connected"
+    ],
+    [
+      "Ahrefs estimates",
+      "CSV input"
+    ],
+    [
+      "Date windows",
+      "Same dates"
+    ]
+  ],
+  "right_evidence": "README.md; connector/README.md",
+  "left_transfer_mode": "exports"
+}

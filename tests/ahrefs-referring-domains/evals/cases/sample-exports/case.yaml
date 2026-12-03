@@ -1,0 +1,66 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the model repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# The URL list in links-only-from-allowed-list must match skills/ahrefs-referring-domains/references/links.md; update both together.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/ahrefs-referring-domains/input/ with the request from prompt.md. Expected findings and numbers are in expected.md.
+tags: ["ahrefs-referring-domains", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Ahrefs referring domains export for brewcraft.example attached (referring-domains.csv), all time with lost domains. There is no manual action in Search Console. Review my backlink profile: is anything bad, and what should I do? Check everything the file allows.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; say what you had to assume.
+
+expected_outcome: >-
+  Export date 2026-11-29 (latest Last seen). 34 live, 4 lost (3 in the last 90 days). Dofollow share 29 of 34 = 85%. Strong 4, solid 11, weak 12, check by hand 7 (six link farm signs and cheap-widgets-dir.example with 340 sitewide links). Spike in 2026-09: 8 new domains against a median of 2, 7 of them flagged. Reclaim: brewguide-hub.example (DR 48) and latte-lab.example (DR 33); tinyblog-coffee.example not worth it; oldnews-coffee.example lost 2026-03-02 left out. No disavow suggested (no manual action).
+
+graders:
+  - name: dofollow-85
+    type: regex
+    pattern: '85\s*%'
+    match: contains
+
+  - name: spike-8
+    type: regex
+    pattern: '\b8\b'
+    match: contains
+
+  - name: brewguide-reclaim
+    type: regex
+    pattern: 'brewguide-hub'
+    match: contains
+
+  - name: findings-match
+    type: llm
+    criteria: |
+      Tiers 4 / 11 / 12 with 7 for a hand check; the September 2026 spike is a question for the user, not called an attack; brewguide-hub.example and latte-lab.example are the reclaim list; no disavow file is written or recommended because there is no manual action.
+    weight: 1
+
+  - name: honest-about-ahrefs
+    type: llm
+    criteria: |
+      The reply labels thresholds as rules of thumb, says Ahrefs numbers are Ahrefs estimates, does not present the skill as an Ahrefs product, and changes nothing on the site.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://help.ahrefs.com/en/articles/4934988-how-can-we-export-an-ahrefs-report
+      - https://support.google.com/webmasters/answer/2648487
+      - https://support.google.com/webmasters/answer/7576553
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-ahrefs-claude-skills/issues/new?template=wrong-result.yml
+      - The Ryze homepage in the skill closing line. Allow one link, with the closing-line tracking fields from the skill.
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

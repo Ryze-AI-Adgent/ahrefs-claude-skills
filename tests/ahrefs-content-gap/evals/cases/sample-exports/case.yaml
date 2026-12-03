@@ -1,0 +1,66 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the model repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# The URL list in links-only-from-allowed-list must match skills/ahrefs-content-gap/references/links.md; update both together.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/ahrefs-content-gap/input/ with the request from prompt.md. Expected findings and numbers are in expected.md.
+tags: ["ahrefs-content-gap", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Here is my Ahrefs Content Gap export for brewcraft.example against three competitors (content-gap.csv). We sell home coffee brewing gear online and write brewing guides; we have no physical shops. Which gaps should we build first? Check everything the file allows.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; say what you had to assume.
+
+expected_outcome: >-
+  21 rows; 5 removed (french press ratio: already rank 3; beanpath coupon code and kettleworks kettle review: competitor brand; coffee shop near me: local intent; chemex vs v60 for beginners: volume 40). 'aeropress recipes' counted once as a close variant. Tier A: aeropress recipe 10,900, cold brew ratio 7,900 (improve the page ranking 14 and 17), pour over coffee ratio 6,900, burr grinder vs blade grinder 3,100. Tier B: gooseneck kettle 14,600 (KD 38), how to descale a kettle 1,900 (one competitor). Tier C: best espresso machine 38,500 (KD 78, one competitor).
+
+graders:
+  - name: aeropress-volume-10900
+    type: regex
+    pattern: '10[,.\s]?900'
+    match: contains
+
+  - name: cold-brew-volume-7900
+    type: regex
+    pattern: '7[,.\s]?900'
+    match: contains
+
+  - name: espresso-volume-38500
+    type: regex
+    pattern: '38[,.\s]?500'
+    match: contains
+
+  - name: findings-match
+    type: llm
+    criteria: |
+      Tiers match: aeropress recipe, cold brew ratio, pour over coffee ratio and burr grinder vs blade grinder are tier A; gooseneck kettle and how to descale a kettle tier B; best espresso machine tier C. The cold brew topic is 'improve the existing page', not a new page. 'aeropress recipes' is not added to 'aeropress recipe'. The five removed rows are listed with their reasons.
+    weight: 1
+
+  - name: honest-about-ahrefs
+    type: llm
+    criteria: |
+      The reply labels thresholds as rules of thumb, says Ahrefs numbers are Ahrefs estimates, does not present the skill as an Ahrefs product, and changes nothing on the site.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://help.ahrefs.com/en/articles/4934988-how-can-we-export-an-ahrefs-report
+      - https://help.ahrefs.com/en/articles/9025740-how-to-use-content-gap-to-find-keyword-ideas-from-competitor-websites
+      - https://support.google.com/webmasters/answer/7576553
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-ahrefs-claude-skills/issues/new?template=wrong-result.yml
+      - The Ryze homepage in the skill closing line. Allow one link, with the closing-line tracking fields from the skill.
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

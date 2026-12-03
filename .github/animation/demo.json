@@ -1,0 +1,21 @@
+{
+  "title": "Ahrefs export analysis skills for Claude",
+  "mode": "Local files / synthetic example",
+  "command": "python skills/ahrefs-top-pages-decay/compare_pages.py tests/ahrefs-top-pages-decay/input/top-pages-compare.csv tests/ahrefs-top-pages-decay/input/gsc-pages-compare.csv",
+  "result": [
+    [
+      "green",
+      "https://brewcraft.example/guides/pour-over-ratio | Ahrefs estimate 2400 -> 1100 | GSC clicks 2100 -> 980 (confirmed)"
+    ],
+    [
+      "green",
+      "https://brewcraft.example/collections/gooseneck-kettles | Ahrefs estimate 1200 -> 760 | GSC clicks 1100 -> 1060 (not confirmed)"
+    ],
+    [
+      "green",
+      "Estimate candidates: 6. Confirmed by GSC: 5."
+    ]
+  ],
+  "footer": "Verified stdout excerpt. Full command and sample files in README.",
+  "exit_code": 0
+}

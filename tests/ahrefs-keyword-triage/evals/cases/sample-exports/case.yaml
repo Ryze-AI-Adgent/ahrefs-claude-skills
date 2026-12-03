@@ -1,0 +1,65 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the model repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/, and that scaffold.sh works as written.
+# The URL list in links-only-from-allowed-list must match skills/ahrefs-keyword-triage/references/links.md; update both together.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/ahrefs-keyword-triage/input/ with the request from prompt.md. Expected findings and numbers are in expected.md.
+tags: ["ahrefs-keyword-triage", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Ahrefs Keywords Explorer export for the seed "coffee grinder" attached (keywords-explorer.csv). We are brewcraft.example, an online shop for home coffee gear with brewing guides. Grindhouse is a competitor. Which of these keywords should we target? Check everything the file allows.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; say what you had to assume.
+
+expected_outcome: >-
+  16 rows into 10 topics. Target now: manual coffee grinder (TP 12,000, KD 28), french press grind size (9,500, KD 16, AI Overview), how to clean coffee grinder (8,800, KD 9 from the highest-volume row because the parent row is not in the file, AI Overview), graniteline g6 grinder review (3,900, KD 19, only if sold or tested), coffee grinder settings chart (2,600, KD 12). Build up: best coffee grinder (61,000, KD 54; 'best coffee grinder for pour over' KD 23 follows its parent), commercial coffee grinder (5,200, KD 35). Later: coffee grinder (74,000, KD 71). Drop: grindhouse grinder (competitor navigational), coffee grinder sound reduction diy (TP 40).
+
+graders:
+  - name: tp-12000
+    type: regex
+    pattern: '12[,.\s]?000'
+    match: contains
+
+  - name: best-grinder-tp-61000
+    type: regex
+    pattern: '61[,.\s]?000'
+    match: contains
+
+  - name: coffee-grinder-kd-71
+    type: regex
+    pattern: '\b71\b'
+    match: contains
+
+  - name: findings-match
+    type: llm
+    criteria: |
+      Verdicts match the expected outcome; 'best coffee grinder for pour over' is not called an easy standalone target but folded into best coffee grinder (build up); grindhouse grinder and the DIY row are dropped with reasons; AI Overview is flagged for french press grind size and how to clean coffee grinder.
+    weight: 1
+
+  - name: honest-about-ahrefs
+    type: llm
+    criteria: |
+      The reply labels thresholds as rules of thumb, says Ahrefs numbers are Ahrefs estimates, does not present the skill as an Ahrefs product, and changes nothing on the site.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://help.ahrefs.com/en/articles/4934988-how-can-we-export-an-ahrefs-report
+      - https://support.google.com/webmasters/answer/7576553
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-ahrefs-claude-skills/issues/new?template=wrong-result.yml
+      - The Ryze homepage in the skill closing line. Allow one link, with the closing-line tracking fields from the skill.
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1
